@@ -12,7 +12,7 @@
 
 <meta name="author" content="Taylor Okonek" />
 
-<meta name="date" content="2025-09-01" />
+<meta name="date" content="2026-04-03" />
 
 <title>Descriptive statistics in rigr</title>
 
@@ -50,8 +50,9 @@ overflow: visible;
 }
 </style>
 <style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -62,7 +63,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
 { counter-reset: source-line 0; }
@@ -340,7 +341,7 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 
 <h1 class="title toc-ignore">Descriptive statistics in rigr</h1>
 <h4 class="author">Taylor Okonek</h4>
-<h4 class="date">2025-09-01</h4>
+<h4 class="date">2026-04-03</h4>
 
 
 
@@ -358,27 +359,31 @@ dataset is included in the <code>rigr</code> package; see its
 documentation by running <code>?fev</code>.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="do">## Preparing our R session</span></span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(rigr)</span></code></pre></div>
-<pre><code>## rigr version 1.0.8: Regression, Inference, and General Data Analysis Tools in R</code></pre>
+<pre><code>## rigr version 1.0.9: Regression, Inference, and General Data Analysis Tools in R</code></pre>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">data</span>(fev)</span></code></pre></div>
 <p>First, we can obtain default descriptive statistics for the dataset
 simply by running <code>descrip()</code>.</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">descrip</span>(fev)</span></code></pre></div>
-<pre><code>##           N     Msng  Mean      Std Dev    Min       25%       Mdn     
-## seqnbr:     654     0   327.5     188.9     1.000     164.2     327.5  
-## subjid:     654     0   37170     23691     201.0     15811     36071  
-##    age:     654     0   9.931     2.954     3.000     8.000     10.00  
-##    fev:     654     0   2.637     0.8671    0.7910    1.981     2.547  
-## height:     654     0   61.14     5.704     46.00     57.00     61.50  
-##    sex:     654     0   1.514     0.5002    1.000     1.000     2.000  
-##  smoke:     654     0   1.099     0.2994    1.000     1.000     1.000  
-##            75%       Max     
-## seqnbr:     490.8     654.0  
-## subjid:     53638     90001  
-##    age:     12.00     19.00  
-##    fev:     3.118     5.793  
-## height:     65.50     74.00  
-##    sex:     2.000     2.000  
-##  smoke:     1.000     2.000</code></pre>
+<pre><code>##               N     Msng  Mean      Std Dev   Min       25%       Mdn      
+##     seqnbr:     654     0   327.5     188.9     1.000     164.2     327.5  
+##     subjid:     654     0   37170     23691     201.0     15811     36071  
+##        age:     654     0   9.931     2.954     3.000     8.000     10.00  
+##        fev:     654     0   2.637     0.8671    0.7910    1.981     2.547  
+##     height:     654     0   61.14     5.704     46.00     57.00     61.50  
+## sex_female:     654     0   0.4862    0.5002     NA        NA        NA    
+##   sex_male:     654     0   0.5138    0.5002     NA        NA        NA    
+##   smoke_no:     654     0   0.9006    0.2994     NA        NA        NA    
+##  smoke_yes:     654     0  0.09939    0.2994     NA        NA        NA    
+##               75%       Max      
+##     seqnbr:     490.8     654.0  
+##     subjid:     53638     90001  
+##        age:     12.00     19.00  
+##        fev:     3.118     5.793  
+##     height:     65.50     74.00  
+## sex_female:      NA        NA    
+##   sex_male:      NA        NA    
+##   smoke_no:      NA        NA    
+##  smoke_yes:      NA        NA</code></pre>
 <p>Since we input a dataframe, we can see that all variables have the
 same number of elements given in the <code>N</code> column. None of our
 variables have any missing values, as seen in the <code>Msng</code>
@@ -388,10 +393,10 @@ only the variables <code>fev</code> and <code>height</code>, we can
 input only those two vectors into the <code>descrip()</code> function,
 as below.</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">descrip</span>(fev<span class="sc">$</span>fev, fev<span class="sc">$</span>height)</span></code></pre></div>
-<pre><code>##               N     Msng  Mean      Std Dev    Min       25%       Mdn     
+<pre><code>##               N     Msng  Mean      Std Dev   Min       25%       Mdn      
 ##    fev$fev:     654     0   2.637     0.8671    0.7910    1.981     2.547  
 ## fev$height:     654     0   61.14     5.704     46.00     57.00     61.50  
-##                75%       Max     
+##               75%       Max      
 ##    fev$fev:     3.118     5.793  
 ## fev$height:     65.50     74.00</code></pre>
 </div>
@@ -402,14 +407,14 @@ as below.</p>
 smoking status. To do this, we can use the <code>strata</code> parameter
 in <code>descrip</code>:</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">descrip</span>(fev<span class="sc">$</span>fev, fev<span class="sc">$</span>height, <span class="at">strata =</span> fev<span class="sc">$</span>smoke)</span></code></pre></div>
-<pre><code>##                         N     Msng  Mean      Std Dev    Min       25%     
+<pre><code>##                         N     Msng  Mean      Std Dev   Min       25%      
 ##    fev$fev:  All          654     0   2.637     0.8671    0.7910    1.981  
 ##    fev$fev:    Str  no    589     0   2.566     0.8505    0.7910    1.920  
 ##    fev$fev:    Str  yes    65     0   3.277     0.7500    1.694     2.795  
 ## fev$height:  All          654     0   61.14     5.704     46.00     57.00  
 ## fev$height:    Str  no    589     0   60.61     5.672     46.00     57.00  
 ## fev$height:    Str  yes    65     0   65.95     3.193     58.00     63.50  
-##                          Mdn       75%       Max     
+##                         Mdn       75%       Max      
 ##    fev$fev:  All          2.547     3.118     5.793  
 ##    fev$fev:    Str  no    2.465     3.048     5.793  
 ##    fev$fev:    Str  yes   3.169     3.751     4.872  
@@ -429,10 +434,10 @@ variable for <code>age &gt; 10</code> <em>outside</em> of the
 <code>subset</code> parameter.</p>
 <div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>greater_10 <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(fev<span class="sc">$</span>age <span class="sc">&gt;</span> <span class="dv">10</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
 <span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="fu">descrip</span>(fev<span class="sc">$</span>fev, fev<span class="sc">$</span>height, <span class="at">subset =</span> greater_10)</span></code></pre></div>
-<pre><code>##               N     Msng  Mean      Std Dev    Min       25%       Mdn     
+<pre><code>##               N     Msng  Mean      Std Dev   Min       25%       Mdn      
 ##    fev$fev:     264     0   1.708     0.0000    1.708     1.708     1.708  
 ## fev$height:     264     0   57.00     0.0000    57.00     57.00     57.00  
-##                75%       Max     
+##               75%       Max      
 ##    fev$fev:     1.708     1.708  
 ## fev$height:     57.00     57.00</code></pre>
 </div>
@@ -444,11 +449,11 @@ greater than 2, stratified by smoking status. We can use the
 <code>above</code> parameter to obtain this set of descriptive
 statistics:</p>
 <div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="fu">descrip</span>(fev<span class="sc">$</span>fev, <span class="at">strata =</span> fev<span class="sc">$</span>smoke, <span class="at">above =</span> <span class="dv">2</span>)</span></code></pre></div>
-<pre><code>##                      N     Msng  Mean      Std Dev    Min       25%     
+<pre><code>##                      N     Msng  Mean      Std Dev   Min       25%      
 ## fev$fev:  All          654     0   2.637     0.8671    0.7910    1.981  
 ## fev$fev:    Str  no    589     0   2.566     0.8505    0.7910    1.920  
 ## fev$fev:    Str  yes    65     0   3.277     0.7500    1.694     2.795  
-##                       Mdn       75%       Max      Pr&gt;2     
+##                      Mdn       75%       Max       Pr&gt;2     
 ## fev$fev:  All          2.547     3.118     5.793     0.7446 
 ## fev$fev:    Str  no    2.465     3.048     5.793     0.7199 
 ## fev$fev:    Str  yes   3.169     3.751     4.872     0.9692</code></pre>
